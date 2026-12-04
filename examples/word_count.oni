@@ -1,0 +1,36 @@
+// Count the words of the input (separated by spaces), then print each
+// distinct word with its count in sorted order.
+struct Entry { word: String, count: Int }
+
+fn words(line: String) -> Array[String] {
+    var out = [];
+    var start = 0;
+    for i in 0..len(line) + 1 {
+        if i == len(line) || line[i] == ' ' {
+            if i > start { out.push(line[start..i]); }
+            start = i + 1;
+        }
+    }
+    out
+}
+
+fn main() {
+    var all = [];
+    loop {
+        match read_line() {
+            Some(line) => { for w in words(line) { all.push(w); } }
+            None => break,
+        }
+    }
+    all.sort();
+    var entries: Array[Entry] = [];
+    for w in all {
+        let n = len(entries);
+        if n > 0 && entries[n - 1].word == w {
+            entries[n - 1].count += 1;
+        } else {
+            entries.push(Entry(word: w, count: 1));
+        }
+    }
+    for e in entries { println(e.word + " " + to_string(e.count)); }
+}

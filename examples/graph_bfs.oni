@@ -1,0 +1,44 @@
+// Breadth-first search on an undirected graph read from stdin.
+// Input: n m, then m edges "u v" with vertices numbered from 1, then a source.
+// Output: the distance of every vertex from the source, -1 if unreachable.
+struct Graph { adj: Array[Array[Int]] }
+
+fn read() -> Int {
+    match read_int() { Some(x) => x, None => 0 }
+}
+
+fn add_edge(inout g: Graph, u: Int, v: Int) {
+    g.adj[u].push(v);
+    g.adj[v].push(u);
+}
+
+fn distances(g: Graph, source: Int) -> Array[Int] {
+    var dist = fill(len(g.adj), -1);
+    var queue = [source];
+    var head = 0;
+    dist[source] = 0;
+    while head < len(queue) {
+        let u = queue[head];
+        head += 1;
+        for v in g.adj[u] {
+            if dist[v] == -1 {
+                dist[v] = dist[u] + 1;
+                queue.push(v);
+            }
+        }
+    }
+    dist
+}
+
+fn main() {
+    let n = read();
+    let m = read();
+    var g = Graph(adj: fill(n, []));
+    for _ in 0..m {
+        let u = read() - 1;
+        let v = read() - 1;
+        g.add_edge(u, v);
+    }
+    let d = distances(g, read() - 1);
+    for i in 0..n { println(to_string(i + 1) + ": " + to_string(d[i])); }
+}

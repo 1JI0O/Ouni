@@ -1,0 +1,40 @@
+// An expression tree as an enum: evaluation, printing, and a rewrite that
+// returns a new tree (the original stays unchanged: value semantics).
+enum Expr { Num(Int), Add(Expr, Expr), Mul(Expr, Expr), Neg(Expr) }
+
+fn eval(e: Expr) -> Int {
+    match e {
+        Num(n) => n,
+        Add(a, b) => eval(a) + eval(b),
+        Mul(a, b) => eval(a) * eval(b),
+        Neg(a) => -eval(a),
+    }
+}
+
+fn show(e: Expr) -> String {
+    match e {
+        Num(n) => to_string(n),
+        Add(a, b) => "(" + show(a) + " + " + show(b) + ")",
+        Mul(a, b) => show(a) + " * " + show(b),
+        Neg(a) => "-" + show(a),
+    }
+}
+
+// x * 1 and 1 * x simplify to x; --x simplifies to x.
+fn simplify(e: Expr) -> Expr {
+    match e {
+        Mul(a, Num(1)) | Mul(Num(1), a) => simplify(a),
+        Neg(Neg(a)) => simplify(a),
+        Add(a, b) => Add(simplify(a), simplify(b)),
+        Mul(a, b) => Mul(simplify(a), simplify(b)),
+        Neg(a) => Neg(simplify(a)),
+        Num(n) => Num(n),
+    }
+}
+
+fn main() {
+    let e = Add(Mul(Num(1), Num(7)), Neg(Neg(Mul(Num(3), Num(1)))));
+    let s = simplify(e);
+    println(show(e) + " = " + to_string(eval(e)));
+    println(show(s) + " = " + to_string(eval(s)));
+}

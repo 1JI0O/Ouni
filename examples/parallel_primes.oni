@@ -1,0 +1,25 @@
+// Count primes below each bound in parallel.  The result is the same for
+// every value of ONEIRO_THREADS: parallel bodies are pure functions.
+fn is_prime(n: Int) -> Bool {
+    if n < 2 { return false; }
+    var d = 2;
+    while d * d <= n {
+        if n % d == 0 { return false; }
+        d += 1;
+    }
+    true
+}
+
+fn count_below(n: Int) -> Int {
+    var c = 0;
+    for k in 0..n { if is_prime(k) { c += 1; } }
+    c
+}
+
+fn main() {
+    let bounds = [10, 100, 1000];
+    let counts = parallel for b in bounds { count_below(b) };
+    for i in 0..len(bounds) {
+        println("primes below " + to_string(bounds[i]) + ": " + to_string(counts[i]));
+    }
+}
