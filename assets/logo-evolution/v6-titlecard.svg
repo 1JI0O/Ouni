@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" width="460" height="250" role="img" aria-label="Ouni theatrical title card">
+  <defs>
+    <filter id="tc-sh" x="-12%" y="-12%" width="124%" height="130%">
+      <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#140C06" flood-opacity="0.55" />
+    </filter>
+    <clipPath id="tc-o"><path d="M 28 16 L 68 13 L 84 34 L 80 86 L 61 104 L 28 102 L 12 81 L 13 33 Z M 36 30 L 28 41 L 27 75 L 37 88 L 56 89 L 66 77 L 69 40 L 60 28 Z" fill-rule="evenodd" /></clipPath>
+    <clipPath id="tc-u"><path d="M 95 17 L 122 14 L 121 24 L 116 25 L 118 79 L 129 89 L 145 88 L 151 77 L 150 24 L 145 23 L 145 14 L 171 16 L 170 25 L 165 26 L 165 82 L 150 103 L 122 103 L 105 84 L 103 26 L 96 26 Z" /></clipPath>
+    <clipPath id="tc-n"><path d="M 179 16 L 204 14 L 240 69 L 239 25 L 234 24 L 234 14 L 259 16 L 258 26 L 253 27 L 254 103 L 237 104 L 200 44 L 201 92 L 207 93 L 207 102 L 181 102 L 182 92 L 187 91 L 186 26 L 180 26 Z" /></clipPath>
+    <clipPath id="tc-i"><path d="M 271 17 L 312 14 L 311 26 L 300 27 L 301 90 L 312 89 L 313 101 L 272 103 L 272 91 L 285 90 L 284 28 L 272 28 Z" /></clipPath>
+  </defs>
+  <rect width="460" height="250" rx="14" fill="#0E1013" />
+  <g transform="translate(76, 28) scale(0.96)">
+  <g filter="url(#tc-sh)">
+    <g transform="rotate(-2.5 48 58)">
+      <path d="M 28 16 L 68 13 L 84 34 L 80 86 L 61 104 L 28 102 L 12 81 L 13 33 Z M 36 30 L 28 41 L 27 75 L 37 88 L 56 89 L 66 77 L 69 40 L 60 28 Z" fill-rule="evenodd" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="miter" stroke-miterlimit="3" />
+      <g clip-path="url(#tc-o)"><rect x="0" y="0" width="95" height="115" fill="#E35014" /><polygon fill="#F5AE18" points="0,0 64,0 38,54 0,42" /><polygon fill="#4E2B14" points="50,74 95,62 95,115 44,115" /></g>
+    </g>
+    <g transform="translate(0,2) rotate(1.8 134 58)">
+      <path d="M 95 17 L 122 14 L 121 24 L 116 25 L 118 79 L 129 89 L 145 88 L 151 77 L 150 24 L 145 23 L 145 14 L 171 16 L 170 25 L 165 26 L 165 82 L 150 103 L 122 103 L 105 84 L 103 26 L 96 26 Z" fill-rule="nonzero" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="miter" stroke-miterlimit="3" />
+      <g clip-path="url(#tc-u)"><rect x="90" y="0" width="90" height="115" fill="#F5AE18" /><polygon fill="#E35014" points="136,0 180,0 180,115 118,115 138,68" /><polygon fill="#4E2B14" points="90,76 128,84 122,115 90,115" /></g>
+    </g>
+    <g transform="translate(0,-1) rotate(-2 218 58)">
+      <path d="M 179 16 L 204 14 L 240 69 L 239 25 L 234 24 L 234 14 L 259 16 L 258 26 L 253 27 L 254 103 L 237 104 L 200 44 L 201 92 L 207 93 L 207 102 L 181 102 L 182 92 L 187 91 L 186 26 L 180 26 Z" fill-rule="nonzero" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="miter" stroke-miterlimit="3" />
+      <g clip-path="url(#tc-n)"><rect x="175" y="0" width="95" height="115" fill="#E35014" /><polygon fill="#4E2B14" points="175,38 232,58 242,115 175,115" /><polygon fill="#F5AE18" points="224,0 270,0 270,56 234,44" /></g>
+    </g>
+    <g transform="translate(-2,2) rotate(3 292 58)">
+      <path d="M 271 17 L 312 14 L 311 26 L 300 27 L 301 90 L 312 89 L 313 101 L 272 103 L 272 91 L 285 90 L 284 28 L 272 28 Z" fill-rule="nonzero" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6.5" stroke-linejoin="miter" stroke-miterlimit="3" />
+      <g clip-path="url(#tc-i)"><rect x="265" y="0" width="60" height="115" fill="#F5AE18" /><polygon fill="#E35014" points="265,54 325,40 325,115 265,115" /><polygon fill="#4E2B14" points="265,88 325,84 325,115 265,115" /></g>
+    </g>
+  </g>
+  </g>
+  <g transform="translate(190, 146) scale(0.67)">
+  <g fill="#F2EFE8">
+    <path d="M 83 19 C 103 31 111 54 106 76 C 100 98 78 111 55 109 C 31 107 12 88 12 63 C 12 37 29 15 56 12 C 66 11 74 13 78 16 C 75 20 68 21 58 21 C 36 22 22 40 22 62 C 22 83 37 97 57 98 C 77 99 94 88 97 71 C 100 53 93 35 79 26 C 77 23 79 18 83 19 Z" />
+    <path d="M 47 29 C 31 38 25 59 32 76 C 39 92 61 97 79 88 C 87 84 91 77 93 70 C 83 76 68 78 56 69 C 45 60 44 43 49 32 C 50 29 48 28 47 29 Z" />
+    <path d="M 69 35 C 79 35 86 42 85 52 C 84 61 77 67 67 66 C 58 65 52 58 53 49 C 54 40 60 35 69 35 Z" />
+  </g>
+  </g>
+</svg>

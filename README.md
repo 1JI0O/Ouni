@@ -88,7 +88,7 @@ fn main() {
 
 - [`examples/`](examples/)：简短的 `.oni` 语言示例（表达式求值、BFS、词频统计、并行素数计数）。
 - [`assets/`](assets/)：纯矢量 SVG 徽标套件（暗/浅底招牌混搭版、全单色极简版、独立「奈落」图标与剧场版标题卡）。
-- [`docs/logo-design-log.md`](docs/logo-design-log.md)：从 `Oneiro` 更名为 `Ouni` 及徽标六轮迭代（V1 → V6）的完整设计日志。
+- [`docs/logo-design-log.md`](docs/logo-design-log.md)：从 `Oneiro` 更名为 `Ouni` 及徽标七轮迭代（V1 → V7）的完整设计日志。
 - [`course/`](course/)：SE3355 2026 年课程实验要求文档归档（[Markdown](course/2026编译原理课程实验要求.md) / [PDF](course/2026编译原理课程实验要求.pdf)，版权归课程教学团队，以[课程主页](https://ipads.sjtu.edu.cn/courses/compilers/)最新版本为准）。
 
 ## 命名与徽标
