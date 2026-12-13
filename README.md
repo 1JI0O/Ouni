@@ -100,3 +100,10 @@ fn main() {
 - 《来自深渊》（*Made in Abyss*）原作及其奈落文字、标题视觉体系版权归 **つくしあきひと（Akihito Tsukushi）/ 竹書房** 及相关制作委员会所有；
 - 左侧「奈落」简字字形考据参考了社区非商用整理站 [`frozenpandaman/abyss`](https://frozenpandaman.github.io/abyss/) 收录的粉丝字表（冷や `@hiya_sui` 的 `Naraku_moji` 与基于 `@gaze_neko` 手写图的 `ooana font`）；
 - 右侧手切三色 `OUNI` 致敬原作官方英文标题视觉风格（原型风格参考 *Playhouse* 及动画标题卡构图）。
+
+## 许可协议
+
+本仓库中的原创代码、示例与文档采用 [MIT License](LICENSE) 开源，但不包含以下两部分：
+
+- [`course/`](course/) 中的课程实验要求文档版权归上海交通大学 SE3355 课程教学团队所有；
+- [`assets/`](assets/) 中的 Ouni 徽标仅用于本项目非商用展示致敬，不随 MIT 协议授予商标或二次商用权利。
