@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 152" width="460" height="152" role="img" aria-label="V2 · SOP SOLID REDUCTION (STAR / NETHER CRESCENT / FACET)">
+
+  <rect width="460" height="152" rx="12" fill="#10151C" />
+  <rect x="0.75" y="0.75" width="458.5" height="150.5" rx="11.25" fill="none" stroke="#24303D" stroke-width="1.5" />
+
+  <g transform="translate(26, 16) scale(0.9)">
+    <path fill="#EDEAE2" d="M 42.0 102.3 A 46 46 0 1 1 78.0 102.3 L 72.1 88.5 A 31 31 0 1 0 47.9 88.5 Z" />
+    <path fill="#D4A04A" d="M 60 35 L 65.5 54.5 L 79 60 L 65.5 65.5 L 60 112 L 54.5 65.5 L 41 60 L 54.5 54.5 Z" />
+  </g>
+  <g transform="translate(176, 16) scale(0.9)">
+    <path fill="#EDEAE2" d="M 37.6 96.2 A 46 46 0 1 1 82.4 96.2 A 36 36 0 1 0 37.6 96.2 Z" />
+    <polygon fill="#D4A04A" points="60,54 73,72 60,90 47,72" />
+    <circle fill="#EDEAE2" cx="60" cy="105" r="5" />
+  </g>
+  <g transform="translate(326, 16) scale(0.9)">
+    <path fill="#EDEAE2" d="M 53 15 L 21 38 L 21 82 L 53 105 L 53 90 L 34 76 L 34 44 L 53 30 Z" />
+    <path fill="#EDEAE2" d="M 67 15 L 99 38 L 99 82 L 67 105 L 67 90 L 86 76 L 86 44 L 67 30 Z" />
+    <polygon fill="#D4A04A" points="60,40 73,60 60,80 47,60" />
+  </g>
+
+  <text x="18" y="138" font-size="11.5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="#7F8E9E" letter-spacing="0.06em">V2 · SOP SOLID REDUCTION (STAR / NETHER CRESCENT / FACET)</text>
+</svg>

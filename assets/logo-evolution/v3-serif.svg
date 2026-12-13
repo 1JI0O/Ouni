@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 152" width="460" height="152" role="img" aria-label="V3 · ENGRAVED SERIF DETOUR (PRE-REFERENCE)">
+
+  <rect width="460" height="152" rx="12" fill="#10151C" />
+  <rect x="0.75" y="0.75" width="458.5" height="150.5" rx="11.25" fill="none" stroke="#24303D" stroke-width="1.5" />
+
+  <g transform="translate(52, 14) scale(0.96)">
+    <g transform="translate(14, 7) scale(0.84)">
+      <path fill="#EFECE4" d="M 38.5 94.8 A 42 42 0 1 1 81.5 94.8 A 34 34 0 1 0 38.5 94.8 Z" />
+      <path fill="#D8A550" d="M 60 47 L 64.8 61.2 L 75 66 L 64.8 70.8 L 60 85 L 55.2 70.8 L 45 66 L 55.2 61.2 Z" />
+      <circle fill="#EFECE4" cx="60" cy="102" r="4.5" />
+    </g>
+    <path fill="#EFECE4" d="M 124 25 L 148 25 L 142 29.5 L 142 66 C 142 80 149 87 161 87 C 174 87 182 79 182 65 L 182 29.5 L 176 25 L 194 25 L 188 29.5 L 188 65 C 188 84 176 94 159 94 C 141 94 130 83 130 66 L 130 29.5 Z" />
+    <path fill="#EFECE4" d="M 218 25 L 239 25 L 278 74 L 278 29.5 L 272 25 L 290 25 L 284 29.5 L 284 94 L 279 94 L 231 33 L 231 87.5 L 237 92 L 218 92 L 225 87.5 L 225 29.5 Z" />
+    <path fill="#EFECE4" d="M 318 39 L 342 39 L 336 43.5 L 336 87.5 L 343 92 L 317 92 L 324 87.5 L 324 43.5 Z" />
+    <path fill="#D8A550" d="M 330 14 L 333 22 L 340 25 L 333 28 L 330 36 L 327 28 L 320 25 L 327 22 Z" />
+  </g>
+
+  <text x="18" y="138" font-size="11.5" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" fill="#7F8E9E" letter-spacing="0.06em">V3 · ENGRAVED SERIF DETOUR (PRE-REFERENCE)</text>
+</svg>

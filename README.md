@@ -1,3 +1,11 @@
+<p align="left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/ouni-logo-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/ouni-logo-light.svg" />
+    <img alt="Ouni" src="assets/ouni-logo-light.svg" width="340" />
+  </picture>
+</p>
+
 # Ouni
 
 静态类型、编译到原生机器码的编程语言，核心约束是**可复现性**：给定相同的标准输入、程序参数与每次显式文件操作所见的外部状态，Ouni 程序在 `-O0` / `-O1` / `-O2`、不同 `OUNI_THREADS` 线程数、调度顺序以及参考解释器下，始终产生逐字节一致的输出、退出码和运行时错误位置。
@@ -79,8 +87,16 @@ fn main() {
 ## 仓库内容
 
 - [`examples/`](examples/)：简短的 `.oni` 语言示例（表达式求值、BFS、词频统计、并行素数计数）。
+- [`assets/`](assets/)：纯矢量 SVG 徽标套件（暗/浅底招牌混搭版、全单色极简版、独立「奈落」图标与剧场版标题卡）。
+- [`docs/logo-design-log.md`](docs/logo-design-log.md)：从 `Oneiro` 更名为 `Ouni` 及徽标六轮迭代（V1 → V6）的完整设计日志。
 - [`course/`](course/)：SE3355 2026 年课程实验要求文档归档（[Markdown](course/2026编译原理课程实验要求.md) / [PDF](course/2026编译原理课程实验要求.pdf)，版权归课程教学团队，以[课程主页](https://ipads.sjtu.edu.cn/courses/compilers/)最新版本为准）。
 
-## 命名
+## 命名与徽标
 
-语言名 **Ouni** 取自《来自深渊：烈日的黄金乡》原声曲目 *Ouni*（源文件扩展名 `.oni`，中间表示 `OIR`）。编译器内部各层与 Pass 沿用《来自深渊》（*Made in Abyss*）元素划分阶段，对外语法、诊断与命令行选项保持朴素技术术语。
+语言名 **Ouni** 取自 Kevin Penkin 为《来自深渊：烈日的黄金乡》创作的原声曲目 *Ouni*（源文件扩展名 `.oni`，中间表示 `OIR`）。编译器内部各层与 Pass 沿用《来自深渊》（*Made in Abyss*）元素划分阶段，对外语法、诊断与命令行选项保持朴素技术术语。
+
+徽标由左侧纯单色手写墨笔的奈落文字「奈落」与右侧三色手切封面体 `OUNI` 组成（设计过程与全套变体见 [`docs/logo-design-log.md`](docs/logo-design-log.md)）。仓库内所有 SVG 均为独立手绘的纯矢量路径，未内嵌或再分发任何第三方字体文件；视觉风格仅作个人非商用致敬：
+
+- 《来自深渊》（*Made in Abyss*）原作及其奈落文字、标题视觉体系版权归 **つくしあきひと（Akihito Tsukushi）/ 竹書房** 及相关制作委员会所有；
+- 左侧「奈落」简字字形考据参考了社区非商用整理站 [`frozenpandaman/abyss`](https://frozenpandaman.github.io/abyss/) 收录的粉丝字表（冷や `@hiya_sui` 的 `Naraku_moji` 与基于 `@gaze_neko` 手写图的 `ooana font`）；
+- 右侧手切三色 `OUNI` 致敬原作官方英文标题视觉风格（原型风格参考 *Playhouse* 及动画标题卡构图）。
