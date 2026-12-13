@@ -1,22 +1,15 @@
-# Oneiro
+# Ouni
 
-静态类型、编译到原生机器码的编程语言，核心约束是**可复现性**：同样的输入，在不同线程数、调度顺序、优化等级和平台上，始终产生完全一致的输出、退出码和运行时错误位置。
+静态类型、编译到原生机器码的编程语言，核心约束是**可复现性**：给定相同的标准输入、程序参数与每次显式文件操作所见的外部状态，Ouni 程序在 `-O0` / `-O1` / `-O2`、不同 `OUNI_THREADS` 线程数、调度顺序以及参考解释器下，始终产生逐字节一致的输出、退出码和运行时错误位置。
 
-这个仓库用于后续公开发布 Oneiro 的源码、语言规范和发行版。项目起步于上海交通大学 SE3355《编译原理与技术》（2026）课程实验，按课程要求开发仓库目前保持私有，课程结束后会整理合并到这里。
+这个仓库用于后续公开发布 Ouni 的源码、语言规范和发行版。项目起步于上海交通大学 SE3355《编译原理与技术》（2026）课程实验，按课程要求开发仓库目前保持私有，课程结束后会整理合并到这里。
 
 ## 长什么样
 
+递归代数数据类型、穷尽模式匹配与或模式：
+
 ```rust
 enum Expr { Num(Int), Add(Expr, Expr), Mul(Expr, Expr), Neg(Expr) }
-
-fn eval(e: Expr) -> Int {
-    match e {
-        Num(n) => n,
-        Add(a, b) => eval(a) + eval(b),
-        Mul(a, b) => eval(a) * eval(b),
-        Neg(a) => -eval(a),
-    }
-}
 
 fn simplify(e: Expr) -> Expr {
     match e {
@@ -30,7 +23,30 @@ fn simplify(e: Expr) -> Expr {
 }
 ```
 
-确定性并行（`parallel for` 只接受纯函数体，结果与 `ONEIRO_THREADS` 无关）：
+值语义方法、`inout self` 就地修改、闭合错误传播 `?` 与模式循环：
+
+```rust
+struct Graph { adj: Array[Array[Int]] }
+
+impl Graph {
+    fn add_edge(inout self, u: Int, v: Int) {
+        self.adj[u].push(v);
+        self.adj[v].push(u);
+    }
+}
+
+fn read_input() -> Option[(Graph, Int)] {
+    let n = read_int()?;
+    let m = read_int()?;
+    var g = Graph(adj: fill(n, []));
+    for _ in 0..m {
+        g.add_edge(read_int()? - 1, read_int()? - 1);
+    }
+    Some((g, read_int()? - 1))
+}
+```
+
+确定性并行（`parallel for` 与 `par_reduce` 只接受纯函数体，结果与 `OUNI_THREADS` 无关）：
 
 ```rust
 fn main() {
@@ -46,21 +62,25 @@ fn main() {
 
 ## 设计取舍
 
-- **无未定义行为**：整数溢出、除零、越界、非法移位都会在确定位置触发运行时 panic（`panic: MESSAGE at FILE:LINE:COL`），退出码固定为 1。
-- **可变值语义（无别名）**：数据默认按值独立，原地修改通过二等 `inout` 参数和编译期独占访问检查完成。值不存在引用环，运行时采用原子引用计数与写时复制（配合借用推断和构造器内存复用降低复制开销），不需要 GC。
-- **显式效应与确定性并行**：函数分为 `pure` 和 `io`，并发区域只允许纯计算；并行迭代中若有多处出错，固定报告下标最小的那个错误。
-- **代数数据类型与穷尽匹配**：支持泛型 `struct` / `enum`、单态化编译以及带反例提示的穷尽性检查。
+- **无未定义行为**：整数溢出、除零、越界、非法移位以及非有限浮点结果（`NaN` / `±Inf`）都会在确定位置触发运行时 panic（`panic: MESSAGE at FILE:LINE:COL`），退出码固定为 1。
+- **可变值语义与零 GC**：数据默认按值独立，原地修改通过二等 `inout` 参数、投影式 `subscript` 和编译期独占访问检查完成；无引用环，运行时采用原子引用计数与写时复制，并结合借用推断和构造器内存复用消除热路径复制。
+- **显式效应与确定性并行**：函数严格区分 `pure` 与 `io`，并行区域只允许纯计算；嵌套并行与固定中点树归约共用线程池，若多个迭代同时出错，固定报告最小下标的错误消息与位置。
+- **静态抽象与确定性数据域**：支持泛型 `struct` / `enum`、单态化编译、固有 `impl`、静态 `trait`、带反例提示的穷尽匹配、受检有限 `Float` 与 UTF-8 `String`。
 
 ## 当前进度
 
-- **v1 已完成**：`oneiroc` 编译器（OCaml 4.14 + ocamllex/Menhir + 自研 SSA IR + LLVM IR + C11 运行时）已端到端跑通，包含前端检查、单态化、中端优化（SCCP / DCE / LICM）、引用计数与复用优化、确定性线程池，以及 `check` / `build` / `run` / `emit` / `fmt` / `test` 等命令行工具。
-- **v2 进行中**：正在迭代语言表达力与标准库，计划加入 `if let` / `while let`、编译期 `const`、`?` 错误传播、`impl` 方法与静态 `trait`、投影式 `subscript`、受检有限 `Float`、UTF-8 `String`、内嵌标准库、OIR 函数内联（`-O2`）以及确定性 `par_reduce`。
+- **v1 已完成**：`ounic` 编译器（OCaml 4.14 + ocamllex / Menhir + 自研 SSA IR `OIR` + LLVM IR 发射 + C11 运行时）端到端通过课程官方 `validate` 与 `grade`。
+- **v2 已完成（Wave 0–4 收官，完整回归 1709/1709）**：
+  - **表达力与抽象**：`if let` / `while let`、编译期 `const`、闭合 `e?`、`impl` 方法、静态 `trait`、零写时复制投影 `subscript`、受检有限 `Float`（纯整数最短十进制往返）、UTF-8 `String` 与 `f"..."` 插值。
+  - **标准库与工具链**：内嵌纯容器库（保序 `map` / `set`、`deque`、`heap`、带标签 `arena`、`rng`）与受控 `io` 库（`env` / `fs`），支持单二进制分发、目录构建、多模块内联 `test` 块及 `check` / `build` / `run` / `emit` / `doc` / `fmt` / `test` 子命令。
+  - **优化与并发引擎**：OIR 小函数内联、死函数消除、SCCP / DCE / LICM、构造器复用、借用推断、禁浮点融合的 `-O2` 生产档，以及支持嵌套工作窃取与固定中点树 `par_reduce` 的确定性线程池（ASan/UBSan 与 TSan 通过）。
+  - **实战演示项目**：**潮镜（Tideglass）**（6 模块、976 行并行光线追踪器，1/8 线程 PPM 逐字节一致且零泄漏零数组复制）、**洄（Reflux）**（终端可逆墨点演化与单格扰动对照）、**Coda**（乐谱编译器、终端卷帘谱与 24 kHz 离线 WAV 合成器）和 **Stellar Atlas**（星区双目标路径规划与 SVG 导出）。
 
 ## 仓库内容
 
-- [`examples/`](examples/)：几个简短的 `.oni` 语言示例（表达式求值、BFS、词频统计、并行素数计数）。
+- [`examples/`](examples/)：简短的 `.oni` 语言示例（表达式求值、BFS、词频统计、并行素数计数）。
 - [`course/`](course/)：SE3355 2026 年课程实验要求文档归档（[Markdown](course/2026编译原理课程实验要求.md) / [PDF](course/2026编译原理课程实验要求.pdf)，版权归课程教学团队，以[课程主页](https://ipads.sjtu.edu.cn/courses/compilers/)最新版本为准）。
 
 ## 命名
 
-语言名来自希腊语 *ὄνειρος*（梦）。编译器内部的各层和 Pass 借用了《来自深渊》（*Made in Abyss*）里的名词来划分阶段，对外语法和诊断仍使用常规技术术语。
+语言名 **Ouni** 取自《来自深渊：烈日的黄金乡》原声曲目 *Ouni*（源文件扩展名 `.oni`，中间表示 `OIR`）。编译器内部各层与 Pass 沿用《来自深渊》（*Made in Abyss*）元素划分阶段，对外语法、诊断与命令行选项保持朴素技术术语。

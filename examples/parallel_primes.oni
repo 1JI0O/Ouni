@@ -1,5 +1,5 @@
 // Count primes below each bound in parallel.  The result is the same for
-// every value of ONEIRO_THREADS: parallel bodies are pure functions.
+// every value of OUNI_THREADS: parallel bodies are pure functions.
 fn is_prime(n: Int) -> Bool {
     if n < 2 { return false; }
     var d = 2;

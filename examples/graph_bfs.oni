@@ -3,42 +3,48 @@
 // Output: the distance of every vertex from the source, -1 if unreachable.
 struct Graph { adj: Array[Array[Int]] }
 
-fn read() -> Int {
-    match read_int() { Some(x) => x, None => 0 }
+impl Graph {
+    fn add_edge(inout self, u: Int, v: Int) {
+        self.adj[u].push(v);
+        self.adj[v].push(u);
+    }
 }
 
-fn add_edge(inout g: Graph, u: Int, v: Int) {
-    g.adj[u].push(v);
-    g.adj[v].push(u);
+fn read_input() -> Option[(Graph, Int)] {
+    let n = read_int()?;
+    let m = read_int()?;
+    var g = Graph(adj: fill(n, []));
+    for _ in 0..m {
+        let u = read_int()? - 1;
+        let v = read_int()? - 1;
+        g.add_edge(u, v);
+    }
+    let source = read_int()? - 1;
+    Some((g, source))
 }
 
 fn distances(g: Graph, source: Int) -> Array[Int] {
     var dist = fill(len(g.adj), -1);
-    var queue = [source];
-    var head = 0;
+    var frontier = [source];
     dist[source] = 0;
-    while head < len(queue) {
-        let u = queue[head];
-        head += 1;
-        for v in g.adj[u] {
-            if dist[v] == -1 {
-                dist[v] = dist[u] + 1;
-                queue.push(v);
+    while len(frontier) > 0 {
+        var next: Array[Int] = [];
+        while let Some(u) = frontier.pop() {
+            for v in g.adj[u] {
+                if dist[v] == -1 {
+                    dist[v] = dist[u] + 1;
+                    next.push(v);
+                }
             }
         }
+        frontier = next;
     }
     dist
 }
 
 fn main() {
-    let n = read();
-    let m = read();
-    var g = Graph(adj: fill(n, []));
-    for _ in 0..m {
-        let u = read() - 1;
-        let v = read() - 1;
-        g.add_edge(u, v);
+    if let Some((g, source)) = read_input() {
+        let d = distances(g, source);
+        for i in 0..len(d) { println(to_string(i + 1) + ": " + to_string(d[i])); }
     }
-    let d = distances(g, read() - 1);
-    for i in 0..n { println(to_string(i + 1) + ": " + to_string(d[i])); }
 }

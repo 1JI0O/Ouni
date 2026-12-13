@@ -4,30 +4,27 @@ struct Entry { word: String, count: Int }
 
 fn words(line: String) -> Array[String] {
     var out = [];
-    var start = 0;
-    for i in 0..len(line) + 1 {
-        if i == len(line) || line[i] == ' ' {
-            if i > start { out.push(line[start..i]); }
-            start = i + 1;
-        }
+    for word in line.split(" ") {
+        if !word.is_empty() { out.push(word); }
     }
     out
 }
 
 fn main() {
     var all = [];
-    loop {
-        match read_line() {
-            Some(line) => { for w in words(line) { all.push(w); } }
-            None => break,
-        }
+    while let Some(line) = read_line() {
+        for w in words(line) { all.push(w); }
     }
     all.sort();
     var entries: Array[Entry] = [];
     for w in all {
-        let n = len(entries);
-        if n > 0 && entries[n - 1].word == w {
-            entries[n - 1].count += 1;
+        if let Some(last) = entries.pop() {
+            if last.word == w {
+                entries.push(Entry(word: last.word, count: last.count + 1));
+            } else {
+                entries.push(last);
+                entries.push(Entry(word: w, count: 1));
+            }
         } else {
             entries.push(Entry(word: w, count: 1));
         }
